@@ -84,6 +84,7 @@ resource "azurerm_monitor_diagnostic_setting" "example" {
 
 Terraform
 # modules/azure-policy-assignment/main.tf
+
 resource "azurerm_policy_assignment" "restrict_regions" {
   name                = "restrict-regions-assignment"
   scope               = "/subscriptions/your_subscription_id"  # Remplacer par votre ID d'abonnement
@@ -116,11 +117,19 @@ English Translation:
 Explanation:
 
 azurerm_policy_assignment: This code block creates an Azure policy assignment.
+
 name: The name of the assignment.
+
 scope: The scope where the policy is applied (in this case, the entire subscription).
+
 policy_definition_id: The ID of the custom policy definition you've created.
+
 parameters: The parameters of the policy:
+
 effect: "Deny" means that creating resources outside the specified regions will be denied.
+
 policyRule: The policy rule:
+
 if: If the condition is true (the region is not "canadaeast" or "canadacentral"), then:
+
 then: The action is to deny ("Deny").
