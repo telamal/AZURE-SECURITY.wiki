@@ -3,7 +3,7 @@ Introduction
 
 Azure Identity and Access Management (IAM) is a fundamental security service that provides granular control over who can access Azure resources. By effectively implementing IAM, we can significantly enhance the security posture of our infrastructure-as-code (IaC) deployments in Azure. This document outlines best practices for securing existing and future Azure resources, including subscriptions and resource groups, using Azure IAM.
 
-Key Concepts
+Key Concepts:
 
 Subscriptions: A logical container for Azure resources.
 Resource Groups: A container for Azure resources that share the same lifecycle, permissions, and policies.
