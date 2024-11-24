@@ -82,14 +82,45 @@ resource "azurerm_monitor_diagnostic_setting" "example" {
 
 5. Compliance and Governance
 
-Use policies to enforce compliance and governance across your resources.
-
-Terraform Example:
-
-resource "azurerm_policy_assignment" "example" {
-  name                 = "example-policy-assignment"
-  scope                = azurerm_resource_group.example.id
-  policy_definition_id = azurerm_policy_definition.example.id
+Terraform
+# modules/azure-policy-assignment/main.tf
+resource "azurerm_policy_assignment" "restrict_regions" {
+  name                = "restrict-regions-assignment"
+  scope               = "/subscriptions/your_subscription_id"  # Remplacer par votre ID d'abonnement
+  policy_definition_id = "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000"  # Remplacer par l'ID de votre définition de politique
+  parameters          = {
+    "effect" = "Deny"
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "[location]",
+            "notIn": [
+              "canadaeast",
+              "canadacentral"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "Deny"
+      }
+    }
+  }
 }
 
-By integrating these security practices into your Terraform code, you can ensure that your Azure infrastructure is secure by design. This approach helps in maintaining a consistent security posture and reduces the risk of misconfigurations
+Absolument ! Voici la traduction en anglais de votre explication, avec quelques ajustements pour une meilleure clarté :
+
+English Translation:
+
+Explanation:
+
+azurerm_policy_assignment: This code block creates an Azure policy assignment.
+name: The name of the assignment.
+scope: The scope where the policy is applied (in this case, the entire subscription).
+policy_definition_id: The ID of the custom policy definition you've created.
+parameters: The parameters of the policy:
+effect: "Deny" means that creating resources outside the specified regions will be denied.
+policyRule: The policy rule:
+if: If the condition is true (the region is not "canadaeast" or "canadacentral"), then:
+then: The action is to deny ("Deny").
