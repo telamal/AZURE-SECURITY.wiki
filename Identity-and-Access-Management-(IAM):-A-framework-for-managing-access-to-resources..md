@@ -37,49 +37,51 @@ Encrypt data at rest and in transit to protect sensitive information.
 
 Terraform Example:
 
-resource "azurerm_storage_account" "example" {
-  name                     = "examplestorageacct"
-  resource_group_name      = azurerm_resource_group.example.name
-  location                 = azurerm_resource_group.example.location
-  account_tier             = "Standard"
-  account_replication_type = "LRS"
+`resource "azurerm_storage_account" "example" {`
+  `name                     = "examplestorageacct"`
+  `resource_group_name      = azurerm_resource_group.example.name`
+  `location                 = azurerm_resource_group.example.location`
+  `account_tier             = "Standard"`
+  `account_replication_type = "LRS"`
 
-  blob_properties {
-    delete_retention_policy {
-      days = 7
-    }
-  }
+  `blob_properties {`
+    `delete_retention_policy {`
+      `days = 7`
+    `}`
+  `}`
 
-  enable_https_traffic_only = true
-}
+  `enable_https_traffic_only = true`
+`}`
 4. Logging and Monitoring
 Enable logging and monitoring to detect and respond to security incidents.
 
 Terraform Example:
 
-`resource "azurerm_monitor_diagnostic_setting" "example" {`
-  `name               = "example-diagnostic-setting"`
-  `target_resource_id = azurerm_storage_account.example.id`
-  `log_analytics_workspace_id = azurerm_log_analytics_workspace.example.id`
+``resource "azurerm_monitor_diagnostic_setting" "example" {``
+  ``name               = "example-diagnostic-setting"``
+  ``target_resource_id = azurerm_storage_account.example.id``
+  ``log_analytics_workspace_id = azurerm_log_analytics_workspace.example.id``
 
-  `log {`
-    `category = "StorageRead"`
-    `enabled  = true`
-  `}`
+  ``log {``
+    ``category = "StorageRead"``
+    ``enabled  = true``
+  ``}``
 
-  `metric {`
-    `category = "AllMetrics"`
-    `enabled  = true`
-  `}`
-`}`
+  ``metric {``
+    ``category = "AllMetrics"``
+    ``enabled  = true``
+  ``}``
+``}``
+
 5. Compliance and Governance
 Use policies to enforce compliance and governance across your resources.
 
 Terraform Example:
 
-`resource "azurerm_policy_assignment" "example" {`
-  `name                 = "example-policy-assignment"`
-  `scope                = azurerm_resource_group.example.id`
-  `policy_definition_id = azurerm_policy_definition.example.id`
-`}`
+``resource "azurerm_policy_assignment" "example" {``
+  ``name                 = "example-policy-assignment"``
+  ``scope                = azurerm_resource_group.example.id``
+  ``policy_definition_id = azurerm_policy_definition.example.id``
+``}``
+
 By integrating these security practices into your Terraform code, you can ensure that your Azure infrastructure is secure by design. This approach helps in maintaining a consistent security posture and reduces the risk of misconfigurations
