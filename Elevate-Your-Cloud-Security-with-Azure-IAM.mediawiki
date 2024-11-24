@@ -24,7 +24,7 @@ Utilize RBAC to define and assign roles based on job functions and responsibilit
 Use built-in roles or create custom roles as needed.
 Consider using Azure AD Privileged Identity Management (PIM) to manage administrative privileges.
 
-**Managed Identities:**
+Managed Identities:
 
 Use managed identities for Azure resources to authenticate to other services without exposing credentials.
 Limit the permissions granted to managed identities.
