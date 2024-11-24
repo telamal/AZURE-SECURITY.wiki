@@ -52,6 +52,7 @@ resource "azurerm_storage_account" "example" {
 
   enable_https_traffic_only = true
 }
+
 4. Logging and Monitoring
 Enable logging and monitoring to detect and respond to security incidents.
 
