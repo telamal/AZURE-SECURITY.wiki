@@ -1,6 +1,7 @@
 Securing Infrastructure as Code (IaC) in Azure is crucial for maintaining the integrity, confidentiality, and availability of your cloud resources. By embedding security practices into your IaC, you can ensure that your infrastructure is consistently deployed with the necessary security controls. Here are some key concepts and corresponding Terraform code examples to help you secure your Azure IaC:
 
 1. Identity and Access Management (IAM)
+
 Ensure that only authorized users and services can access your resources by defining roles and permissions.
 
 Terraform Example
@@ -10,6 +11,7 @@ resource "azurerm_role_assignment" "example" {
   role_definition_name = "Contributor"
   pr`incipal_id         = data.azurerm_client_config.example.object_id
 }
+
 2. Network Security
 Implement network security groups (NSGs) to control inbound and outbound traffic to your resources.
 
@@ -32,7 +34,9 @@ resource "azurerm_network_security_group" "example" {
     destination_address_prefix = "*"`
   }
 }
+
 3. Data Encryption
+
 Encrypt data at rest and in transit to protect sensitive information.
 
 Terraform Example:
@@ -54,6 +58,7 @@ resource "azurerm_storage_account" "example" {
 }
 
 4. Logging and Monitoring
+
 Enable logging and monitoring to detect and respond to security incidents.
 
 Terraform Example:
@@ -75,6 +80,7 @@ resource "azurerm_monitor_diagnostic_setting" "example" {
 }
 
 5. Compliance and Governance
+
 Use policies to enforce compliance and governance across your resources.
 
 Terraform Example:
