@@ -13,6 +13,7 @@ resource "azurerm_role_assignment" "example" {
 }
 
 2. Network Security
+
 Implement network security groups (NSGs) to control inbound and outbound traffic to your resources.
 
 Terraform Example:
