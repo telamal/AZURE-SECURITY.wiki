@@ -83,9 +83,11 @@ resource "azurerm_monitor_diagnostic_setting" "example" {
 5. Compliance and Governance
 
 Terraform
+
 # modules/azure-policy-assignment/main.tf
 
 resource "azurerm_policy_assignment" "restrict_regions" {
+
   name                = "restrict-regions-assignment"
   scope               = "/subscriptions/your_subscription_id"  # Remplacer par votre ID d'abonnement
   policy_definition_id = "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000"  # Remplacer par l'ID de votre définition de politique
