@@ -80,6 +80,7 @@ resource "azurerm_monitor_diagnostic_setting" "example" {
   }
 }
 
+
 5. Compliance and Governance
 
 Terraform
